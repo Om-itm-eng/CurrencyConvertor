@@ -21,7 +21,9 @@ function InputBox({
                     type="number"
                     disabled = {amountDisabled}
                     value={amount}
-                    onChange = {(e) => onAmountChange && onAmountChange(Number(e.target.value))}
+                    min = '0'
+                    placeholder="Enter Amount"
+                    onChange = {(e) => onAmountChange && onAmountChange(e.target.value)}
                 />
             </div>
             <div className="w-1/2 flex flex-wrap justify-end text-right">
@@ -31,7 +33,7 @@ function InputBox({
                     value={selectCurrency}
                     onChange = {(e) => onCurrencyChange && onCurrencyChange(e.target.value)}
                 >
-                    {currencyOptions.map((currency)=>(
+                    {currencyOptions && currencyOptions.map((currency)=>(
                         <option key = {currency} value={currency}>
                             {currency}
                         </option>

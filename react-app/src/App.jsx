@@ -1,15 +1,23 @@
-import { useState } from 'react'
+import { useMemo, useEffect, useCallback, useState } from 'react'
 import useCurrencyInfo from './hooks/useCurrencyInfo'
 import InputBox from './components/InputBox.jsx'
 
 function App() {
 
-    const [amount, setAmount] = useState(0);
+    const [amount, setAmount] = useState('');
     const [from, setFrom] = useState('usd');
     const [to, setTo] = useState('inr');
     const [convertedAmount, setConvertedAmount] = useState(0);
-    const currencyInfo = useCurrencyInfo(from);
-    const options = Object.keys(currencyInfo);
+    const [currencyInfo, setCurrencyInfo] = useState(null)
+    useEffect(()=>{ 
+        async function fetchData() {
+            const data = await useCurrencyInfo(from);
+            setCurrencyInfo(data);
+        }
+        fetchData();
+    }, [from]);
+
+    const options = currencyInfo && Object.keys(currencyInfo);
 
     const swap = () =>{
         setFrom(to);
